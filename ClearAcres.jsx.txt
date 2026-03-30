@@ -1,0 +1,724 @@
+import { useState } from "react";
+const COLORS = {
+ earth: "#1A0F06",
+ brown: "#2E1503",
+ clay: "#7A3410",
+ sand: "#C4882E",
+ sandLight: "#E0A84A",
+ cream: "#F0E6D0",
+ sage: "#6B7A5C",
+ rust: "#A8330C",
+ paper: "#FAF5EB",
+ muted: "rgba(240,230,208,0.55)",
+};
+const styles = {
+ app: {
+ fontFamily: "'Georgia', serif",
+ background: COLORS.paper,
+ minHeight: "100vh",
+ color: COLORS.earth,
+ },
+ // NAV
+ nav: {
+ position: "fixed", top: 0, left: 0, right: 0, zIndex: 200,
+ display: "flex", justifyContent: "space-between", alignItems: "center",
+ padding: "1rem 2.5rem",
+ background: "rgba(26,15,6,0.96)",
+ borderBottom: `1px solid rgba(196,136,46,0.2)`,
+ backdropFilter: "blur(12px)",
+ },
+ navLogo: {
+ fontFamily: "'Georgia', serif", fontSize: "1.3rem", fontWeight: "700",
+ color: COLORS.cream, letterSpacing: "0.02em", cursor: "pointer",
+ },
+ navLinks: { display: "flex", gap: "1.5rem", alignItems: "center" },
+ navLink: {
+ fontFamily: "monospace", fontSize: "0.7rem", letterSpacing: "0.12em",
+ textTransform: "uppercase", color: "rgba(240,230,208,0.55)",
+ cursor: "pointer", border: "none", background: "none",
+ transition: "color 0.2s", padding: "0.25rem 0",
+ },
+ navCta: {
+ fontFamily: "monospace", fontSize: "0.7rem", letterSpacing: "0.1em",
+ textTransform: "uppercase", background: COLORS.clay, color: COLORS.cream,
+ padding: "0.55rem 1.3rem", borderRadius: "3px", cursor: "pointer",
+ border: "none", transition: "background 0.2s",
+ },
+};
+// ─── SCREEN COMPONENTS ───────────────────────────────────────────────
+function Landing({ onStart, onSearch }) {
+ return (
+ <div style={{ paddingTop: "4rem" }}>
+ {/* HERO */}
+ <div style={{
+ minHeight: "100vh", background: COLORS.earth,
+ display: "flex", flexDirection: "column", justifyContent: "center",
+ padding: "6rem 3rem 4rem", position: "relative", overflow: "hidden",
+ }}>
+ {/* Background texture */}
+ <div style={{
+ position: "absolute", inset: 0, opacity: 0.07,
+ backgroundImage: "repeating-linear-gradient(45deg, transparent, transparent 40px, r }} />
+ <div style={{
+ position: "absolute", inset: 0,
+ background: "radial-gradient(ellipse 60% 70% at 75% 50%, rgba(122,52,16,0.35) 0%, t }} />
+ <div style={{ position: "relative", maxWidth: "780px" }}>
+ <div style={{
+ fontFamily: "monospace", fontSize: "0.68rem", letterSpacing: "0.35em",
+ textTransform: "uppercase", color: COLORS.sand, marginBottom: "1.5rem",
+ display: "flex", alignItems: "center", gap: "1rem",
+ }}>
+ <span style={{ display: "inline-block", width: "2rem", height: "1px", background: Texas Ranch Intelligence
+ </div>
+ <h1 style={{
+ fontFamily: "'Georgia', serif", fontSize: "clamp(3rem, 8vw, 5.5rem)",
+ fontWeight: "700", lineHeight: "0.95", color: COLORS.cream,
+ marginBottom: "2rem", letterSpacing: "-0.02em",
+ }}>
+ Stop buying<br />
+ <em style={{ color: COLORS.sand, fontStyle: "italic", fontWeight: "400" }}>the wr </h1>
+ <p style={{
+ fontSize: "1.1rem", color: "rgba(240,230,208,0.65)", maxWidth: "500px",
+ lineHeight: "1.75", marginBottom: "2.5rem", fontWeight: "300",
+ }}>
+ Deep due diligence on water, minerals, wind turbines, oil leases, neighbors, and  </p>
+ <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
+ <button onClick={onStart} style={{
+ fontFamily: "monospace", fontSize: "0.82rem", letterSpacing: "0.08em",
+ textTransform: "uppercase", background: COLORS.sand, color: COLORS.earth,
+ padding: "1rem 2.5rem", borderRadius: "3px", cursor: "pointer",
+ border: `2px solid ${COLORS.sand}`, fontWeight: "700",
+ transition: "all 0.2s",
+ }}>
+ Start My Search Profile →
+ </button>
+ <button onClick={onSearch} style={{
+ fontFamily: "monospace", fontSize: "0.82rem", letterSpacing: "0.08em",
+ textTransform: "uppercase", background: "transparent", color: "rgba(240,230,208 padding: "1rem 1.5rem", borderRadius: "3px", cursor: "pointer",
+ border: "1px solid rgba(240,230,208,0.2)",
+ }}>
+ Search Properties
+ </button>
+ </div>
+ </div>
+ {/* Stats */}
+ <div style={{
+ position: "absolute", right: "3rem", top: "50%",
+ transform: "translateY(-50%)",
+ display: "flex", flexDirection: "column", gap: "2rem",
+ }}>
+ {[["12+", "Data sources"], ["24hr", "Turnaround"], ["$149", "Per report"]].map(([n, <div key={l} style={{ textAlign: "right", borderRight: `2px solid rgba(196,136,46 <span style={{ fontFamily: "'Georgia', serif", fontSize: "2.2rem", fontWeight:  <span style={{ fontFamily: "monospace", fontSize: "0.62rem", letterSpacing: "0. </div>
+ ))}
+ </div>
+ </div>
+ {/* WHAT YOU GET */}
+ <div style={{ background: COLORS.brown, padding: "6rem 3rem", color: COLORS.cream }}>
+ <div style={{ maxWidth: "900px", margin: "0 auto" }}>
+ <div style={{ fontFamily: "monospace", fontSize: "0.68rem", letterSpacing: "0.3em", <h2 style={{ fontFamily: "'Georgia', serif", fontSize: "clamp(1.8rem, 4vw, 2.8rem)"
+ Every question answered before you visit.
+ </h2>
+ <p style={{ textAlign: "center", color: "rgba(240,230,208,0.5)", fontSize: "0.9rem" All data pulled from free Texas government databases — assembled so you don't hav </p>
+ <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "1.25rem {[
+ [" ", "Water & Aquifer", "Nearby well depths, driller reports, aquifer name, w [" ", "Oil & Gas Leases", "Active Railroad Commission permits, pipeline easeme [" ", "Wind Turbines", "FAA obstacle data and ERCOT wind farm maps within 10 m [" ", "Neighbor Analysis", "Subdivided tracts, feedlots, high game fences on s [" ", "Mineral Rights", "Deed chain analysis — unified or severed, who owns th [" ", "Flood Plain", "FEMA flood zone mapped onto the property boundary.", "FE [" ", "Satellite History", "Current and historical aerial imagery showing terr [" ", "Deed & Easements", "Full deed history, recorded easements, restrictions [" ", "Priority Scorecard", "Every report scored against YOUR personal ranked  ].map(([icon, title, desc, source]) => (
+ <div key={title} style={{
+ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(196,136,46,0.18 borderRadius: "8px", padding: "1.5rem", transition: "all 0.2s",
+ }}>
+ <span style={{ fontSize: "1.5rem", display: "block", marginBottom: "0.75rem"  <h3 style={{ fontFamily: "'Georgia', serif", fontSize: "0.95rem", fontWeight: <p style={{ fontSize: "0.78rem", color: "rgba(240,230,208,0.5)", lineHeight:  <span style={{
+ fontFamily: "monospace", fontSize: "0.6rem", letterSpacing: "0.05em",
+ color: COLORS.sage, background: "rgba(107,122,92,0.15)",
+ border: "1px solid rgba(107,122,92,0.25)", padding: "0.15rem 0.5rem", borde }}>{source}</span>
+ </div>
+ ))}
+ </div>
+ </div>
+ </div>
+ {/* PRICING */}
+ <div style={{ background: COLORS.paper, padding: "6rem 3rem" }}>
+ <div style={{ maxWidth: "860px", margin: "0 auto" }}>
+ <div style={{ fontFamily: "monospace", fontSize: "0.68rem", letterSpacing: "0.3em", <h2 style={{ fontFamily: "'Georgia', serif", fontSize: "clamp(1.8rem, 4vw, 2.8rem)" <div style={{ display: "grid", gridTemplateColumns: "1fr 1.15fr 1fr", gap: "1.25rem {[
+ { name: "Single Report", price: "$149", note: "per property", features: ["Full  { name: "Active Search", price: "$299", note: "per month · 10 reports", feature { name: "Agent / Broker", price: "$499", note: "per month · unlimited", feature
+ ].map(({ name, price, note, features, featured }) => (
+ <div key={name} style={{
+ background: featured ? "rgba(122,52,16,0.08)" : "white",
+ border: `1px solid ${featured ? COLORS.sand : "rgba(28,17,8,0.1)"}`,
+ borderRadius: "8px", padding: "2rem 1.75rem",
+ position: "relative", boxShadow: featured ? "0 8px 32px rgba(122,52,16,0.15)" }}>
+ {featured && (
+ <div style={{
+ position: "absolute", top: "-1px", left: "50%", transform: "translateX(-5 background: COLORS.sand, color: COLORS.earth, fontFamily: "monospace",
+ fontSize: "0.6rem", letterSpacing: "0.1em", textTransform: "uppercase",
+ padding: "0.25rem 1rem", borderRadius: "0 0 4px 4px", fontWeight: "700",
+ }}>Most Popular</div>
+ )}
+ <div style={{ fontFamily: "monospace", fontSize: "0.68rem", letterSpacing: "0 <div style={{ fontFamily: "'Georgia', serif", fontSize: "2.5rem", fontWeight: <div style={{ fontFamily: "monospace", fontSize: "0.65rem", color: "rgba(28,1 <ul style={{ listStyle: "none", padding: 0, marginBottom: "1.75rem" }}>
+ {features.map(f => (
+ <li key={f} style={{
+ fontSize: "0.82rem", color: "rgba(28,17,8,0.65)",
+ padding: "0.45rem 0", borderBottom: "1px solid rgba(28,17,8,0.06)",
+ display: "flex", gap: "0.6rem", alignItems: "flex-start",
+ }}>
+ <span style={{ color: COLORS.sage, fontFamily: "monospace", fontSize: " {f}
+ </li>
+ ))}
+ </ul>
+ <button onClick={onStart} style={{
+ width: "100%", fontFamily: "monospace", fontSize: "0.72rem",
+ letterSpacing: "0.1em", textTransform: "uppercase",
+ padding: "0.85rem", borderRadius: "4px", cursor: "pointer",
+ background: featured ? COLORS.sand : "transparent",
+ color: featured ? COLORS.earth : "rgba(28,17,8,0.5)",
+ border: featured ? "none" : "1px solid rgba(28,17,8,0.2)",
+ fontWeight: featured ? "700" : "400",
+ }}>Get Started</button>
+ </div>
+ ))}
+ </div>
+ </div>
+ </div>
+ {/* CTA */}
+ <div style={{ background: COLORS.earth, padding: "5rem 3rem", textAlign: "center" }}>
+ <h2 style={{ fontFamily: "'Georgia', serif", fontSize: "clamp(2rem, 5vw, 3.5rem)", co Know before you go.
+ </h2>
+ <p style={{ color: "rgba(240,230,208,0.55)", fontSize: "1rem", marginBottom: "2.5rem" Build your buyer profile and let ClearAcres do the research that saves you months o </p>
+ <button onClick={onStart} style={{
+ fontFamily: "monospace", fontSize: "0.85rem", letterSpacing: "0.1em",
+ textTransform: "uppercase", background: COLORS.sand, color: COLORS.earth,
+ padding: "1.1rem 3rem", borderRadius: "3px", cursor: "pointer",
+ border: "none", fontWeight: "700",
+ }}>
+ Start My Free Profile →
+ </button>
+ </div>
+ </div>
+ );
+}
+// ─── QUESTIONNAIRE ────────────────────────────────────────────────────
+const DEAL_BREAKERS = [
+ { id: "wind", icon: " ", title: "Visible wind turbines nearby", desc: "We check FAA obstac { id: "oilfield", icon: " ", title: "Active oilfield traffic on nearby roads", desc: "Rail { id: "subdivided", icon: " ", title: "Subdivided residential neighbors", desc: "CAD parce { id: "highfence", icon: " ", title: "High game fences on neighbor land", desc: "Can block { id: "minerals", icon: " ", title: "Severed mineral rights", desc: "Third party could leg { id: "pipeline", icon: " ", title: "Pipeline or utility easements", desc: "Limits buildab { id: "flood", icon: " ", title: "Property in a FEMA flood plain", desc: "Affects insuranc { id: "landlocked", icon: " ", title: "No deeded road access", desc: "We verify legally gu { id: "feedlot", icon: " ", title: "Commercial feedlot or CAFO nearby", desc: "TCEQ permit { id: "hoa", icon: " ", title: "HOA or deed restrictions", desc: "We review any recorded r];
+const PRIORITIES = [
+ { id: "water", icon: " ", label: "Water availability & reliability" },
+ { id: "privacy", icon: " ", label: "Privacy from neighbors" },
+ { id: "wildlife", icon: " ", label: "Wildlife & hunting quality" },
+ { id: "price", icon: " ", label: "Price per acre / value" },
+ { id: "road", icon: " ", label: "Road access quality" },
+ { id: "improvements", icon: " ", label: "Existing improvements" },
+ { id: "grazing", icon: " ", label: "Grazing capacity" },
+ { id: "minerals", icon: " ", label: "Mineral rights ownership" },
+ { id: "proximity", icon: " ", label: "Proximity to town" },
+ { id: "appreciation", icon: " ", label: "Investment appreciation" },
+];
+function Chip({ selected, onClick, children }) {
+ return (
+ <span onClick={onClick} style={{
+ display: "inline-flex", alignItems: "center", gap: "0.35rem",
+ padding: "0.45rem 0.9rem", borderRadius: "100px", cursor: "pointer",
+ fontFamily: "monospace", fontSize: "0.72rem", letterSpacing: "0.03em",
+ border: `1px solid ${selected ? COLORS.sand : "rgba(28,17,8,0.18)"}`,
+ background: selected ? "rgba(196,136,46,0.12)" : "white",
+ color: selected ? COLORS.clay : "rgba(28,17,8,0.6)",
+ transition: "all 0.15s", userSelect: "none",
+ }}>
+ {children}
+ </span>
+ );
+}
+function Field({ label, children, hint }) {
+ return (
+ <div style={{ marginBottom: "1.5rem" }}>
+ <label style={{ display: "block", fontSize: "0.85rem", color: COLORS.clay, marginBottom {hint && <div style={{ fontSize: "0.75rem", color: "rgba(28,17,8,0.45)", marginBottom:  {children}
+ </div>
+ );
+}
+function Input({ ...props }) {
+ return (
+ <input {...props} style={{
+ width: "100%", background: "white", border: "1px solid rgba(28,17,8,0.18)",
+ borderRadius: "4px", padding: "0.7rem 0.9rem", color: COLORS.earth,
+ fontFamily: "'Georgia', serif", fontSize: "0.9rem", outline: "none",
+ transition: "border-color 0.2s",
+ }} />
+ );
+}
+function Questionnaire({ onComplete }) {
+ const [step, setStep] = useState(1);
+ const TOTAL = 5;
+ const [data, setData] = useState({
+ name: "", email: "", phone: "", stage: "", description: "",
+ purposes: [], residency: "", livestock: "", build: "",
+ minAcres: "", maxAcres: "", budget: "", counties: "",
+ water: [], road: "", agExempt: "",
+ dealbreakers: [],
+ waterLevel: "", gpm: "", drillWilling: "", surfaceWater: "",
+ priorities: PRIORITIES.map(p => p.id),
+ notes: "",
+ });
+ const toggle = (field, val) => {
+ setData(d => ({
+ ...d,
+ [field]: d[field].includes(val) ? d[field].filter(x => x !== val) : [...d[field], val],
+ }));
+ };
+ const set = (field, val) => setData(d => ({ ...d, [field]: val }));
+ const movePriority = (idx, dir) => {
+ const arr = [...data.priorities];
+ const swap = idx + dir;
+ if (swap < 0 || swap >= arr.length) return;
+ [arr[idx], arr[swap]] = [arr[swap], arr[idx]];
+ setData(d => ({ ...d, priorities: arr }));
+ };
+ const sectionStyle = {
+ background: "white", borderRadius: "12px", padding: "2.5rem",
+ boxShadow: "0 4px 24px rgba(28,17,8,0.07)",
+ border: "1px solid rgba(28,17,8,0.07)",
+ };
+ const sectionHead = (num, title, sub) => (
+ <div style={{ marginBottom: "2rem", paddingBottom: "1.25rem", borderBottom: "1px solid rg <div style={{ fontFamily: "monospace", fontSize: "0.65rem", letterSpacing: "0.25em", te <h2 style={{ fontFamily: "'Georgia', serif", fontSize: "1.8rem", fontWeight: "700", col <p style={{ fontSize: "0.88rem", color: "rgba(28,17,8,0.55)", lineHeight: "1.6" }}>{sub </div>
+ );
+ const navBtns = (stepNum) => (
+ <div style={{ display: "flex", justifyContent: "space-between", marginTop: "2.5rem", padd {stepNum > 1
+ ? <button onClick={() => setStep(stepNum - 1)} style={{ fontFamily: "monospace", font : <div />}
+ <button onClick={() => stepNum < TOTAL ? setStep(stepNum + 1) : onComplete(data)} style {stepNum < TOTAL ? "Continue →" : "View My Profile →"}
+ </button>
+ </div>
+ );
+ const infoBox = (text) => (
+ <div style={{ background: "rgba(107,122,92,0.08)", border: "1px solid rgba(107,122,92,0.2 {text}
+ </div>
+ );
+ return (
+ <div style={{ paddingTop: "6rem", minHeight: "100vh", background: `linear-gradient(180deg <div style={{ maxWidth: "680px", margin: "0 auto", padding: "2rem 1.5rem 5rem" }}>
+ {/* Progress */}
+ <div style={{ marginBottom: "2rem" }}>
+ <div style={{ display: "flex", justifyContent: "space-between", fontFamily: "monosp <span>BUYER PROFILE</span>
+ <span>{Math.round((step / TOTAL) * 100)}% COMPLETE</span>
+ </div>
+ <div style={{ height: "3px", background: "rgba(28,17,8,0.1)", borderRadius: "2px",  <div style={{ height: "100%", width: `${(step / TOTAL) * 100}%`, background: `lin </div>
+ </div>
+ {/* STEP 1 */}
+ {step === 1 && (
+ <div style={sectionStyle}>
+ {sectionHead(1, "About You", "Start here so we can tailor your search and every r <Field label="Full name *"><Input value={data.name} onChange={e => set("name", e. <Field label="Email address *" hint="We'll send report links here"><Input value={ <Field label="Phone (optional)"><Input value={data.phone} onChange={e => set("pho <Field label="Where are you in your search?">
+ <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+ {["Just starting out", "Actively searching", "Ready to buy soon", "Have a spe <Chip key={v} selected={data.stage === v} onClick={() => set("stage", v)}>{ ))}
+ </div>
+ </Field>
+ <Field label="In your own words — what are you looking for?" hint="Don't hold bac <textarea value={data.description} onChange={e => set("description", e.target.v placeholder="Describe your dream ranch — the land, the lifestyle, the purpose style={{ width: "100%", background: "white", border: "1px solid rgba(28,17,8, </Field>
+ {navBtns(1)}
+ </div>
+ )}
+ {/* STEP 2 */}
+ {step === 2 && (
+ <div style={sectionStyle}>
+ {sectionHead(2, "Intended Use", "How you use the land shapes everything from wate <Field label="Primary purpose (select all that apply)">
+ <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+ {[" Hunting", " Cattle / Livestock", " Full-time Homestead", " Weeke <Chip key={v} selected={data.purposes.includes(v)} onClick={() => toggle("p ))}
+ </div>
+ </Field>
+ <Field label="Will you live on the property?">
+ <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+ {["Full time", "Part time / weekends", "No — investment only"].map(v => (
+ <Chip key={v} selected={data.residency === v} onClick={() => set("residency ))}
+ </div>
+ </Field>
+ <Field label="Will you run livestock?">
+ <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+ {["No livestock", "Cattle", "Horses", "Goats / Sheep", "Mixed"].map(v => (
+ <Chip key={v} selected={data.livestock === v} onClick={() => set("livestock ))}
+ </div>
+ </Field>
+ <Field label="Do you plan to build?">
+ <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+ {["Yes — primary home", "Yes — cabin / camp", "Prefer existing improvements", <Chip key={v} selected={data.build === v} onClick={() => set("build", v)}>{ ))}
+ </div>
+ </Field>
+ {navBtns(2)}
+ </div>
+ )}
+ {/* STEP 3 */}
+ {step === 3 && (
+ <div style={sectionStyle}>
+ {sectionHead(3, "Must-Haves & Deal Breakers", "Your hard requirements and the thi <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem", margi <Field label="Min acreage *"><Input value={data.minAcres} onChange={e => set("m <Field label="Max acreage"><Input value={data.maxAcres} onChange={e => set("max <Field label="Total budget *"><Input value={data.budget} onChange={e => set("bu <Field label="Target counties *"><Input value={data.counties} onChange={e => se </div>
+ <Field label="Road access requirement">
+ <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+ {["Paved road frontage required", "Caliche / gravel OK", "Any access OK"].map <Chip key={v} selected={data.road === v} onClick={() => set("road", v)}>{v} ))}
+ </div>
+ </Field>
+ <Field label="Ag tax exemption">
+ <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+ {["Required", "Preferred", "Not important"].map(v => (
+ <Chip key={v} selected={data.agExempt === v} onClick={() => set("agExempt", ))}
+ </div>
+ </Field>
+ <div style={{ marginTop: "1.5rem" }}>
+ <div style={{ fontFamily: "monospace", fontSize: "0.65rem", letterSpacing: "0.2 {infoBox("Most buyers discover these AFTER falling in love with a property. Our {DEAL_BREAKERS.map(db => {
+ const checked = data.dealbreakers.includes(db.id);
+ return (
+ <div key={db.id} onClick={() => toggle("dealbreakers", db.id)} style={{
+ display: "flex", gap: "0.9rem", alignItems: "flex-start",
+ padding: "0.9rem 1rem", borderRadius: "6px", cursor: "pointer",
+ marginBottom: "0.6rem", transition: "all 0.15s",
+ background: checked ? "rgba(168,51,12,0.07)" : "rgba(28,17,8,0.02)",
+ border: `1px solid ${checked ? "rgba(168,51,12,0.3)" : "rgba(28,17,8,0.1) }}>
+ <input type="checkbox" checked={checked} readOnly style={{ marginTop: "3p <div>
+ <div style={{ fontSize: "0.87rem", fontWeight: "700", color: COLORS.ear <div style={{ fontSize: "0.75rem", color: "rgba(28,17,8,0.5)", lineHeig </div>
+ </div>
+ );
+ })}
+ </div>
+ {navBtns(3)}
+ </div>
+ )}
+ {/* STEP 4 */}
+ {step === 4 && (
+ <div style={sectionStyle}>
+ {sectionHead(4, "Water Intelligence", "Water is the most important — and most ove {infoBox("Drilling a well in the Texas Hill Country can cost $12,000–$65,000+ dep <Field label="Level of water research you want">
+ <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+ {[
+ ["basic", "Basic — just flag if there's a working well"],
+ ["standard", "Standard — nearby well depths and aquifer name"],
+ ["deep", "Deep dive — full TWDB analysis, driller reports, water quality"],
+ ].map(([v, l]) => (
+ <Chip key={v} selected={data.waterLevel === v} onClick={() => set("waterLev
+ ))}
+ </div>
+ </Field>
+ <Field label="Minimum well yield acceptable">
+ <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+ {["Any — just needs water", "3+ GPM (household)", "10+ GPM (small livestock)" <Chip key={v} selected={data.gpm === v} onClick={() => set("gpm", v)}>{v}</ ))}
+ </div>
+ </Field>
+ <Field label="Willing to drill a new well?">
+ <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+ {["Yes — willing to drill", "Maybe — depends on depth", "No — existing well r <Chip key={v} selected={data.drillWilling === v} onClick={() => set("drillW ))}
+ </div>
+ </Field>
+ <Field label="Surface water importance (creek, river, stock tank)">
+ <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+ {["Required", "Strongly preferred", "Nice to have", "Not important"].map(v => <Chip key={v} selected={data.surfaceWater === v} onClick={() => set("surfac ))}
+ </div>
+ </Field>
+ {navBtns(4)}
+ </div>
+ )}
+ {/* STEP 5 */}
+ {step === 5 && (
+ <div style={sectionStyle}>
+ {sectionHead(5, "Your Priorities", "Rank what matters most. We'll put this at the {infoBox("Most buyers forget their priorities the moment they see beautiful land. <div>
+ {data.priorities.map((id, idx) => {
+ const p = PRIORITIES.find(x => x.id === id);
+ return (
+ <div key={id} style={{
+ display: "flex", alignItems: "center", gap: "0.85rem",
+ padding: "0.8rem 1rem", background: "rgba(28,17,8,0.02)",
+ border: "1px solid rgba(28,17,8,0.1)", borderRadius: "6px",
+ marginBottom: "0.5rem",
+ }}>
+ <span style={{ fontFamily: "monospace", fontSize: "0.68rem", color: COLOR <span style={{ fontSize: "1.1rem" }}>{p.icon}</span>
+ <span style={{ flex: 1, fontSize: "0.88rem", color: COLORS.earth }}>{p.la <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+ <button onClick={() => movePriority(idx, -1)} disabled={idx === 0} styl <button onClick={() => movePriority(idx, 1)} disabled={idx === data.pri </div>
+ </div>
+ );
+ })}
+ </div>
+ <Field label="Additional notes or requirements" hint="Anything else we should kno <textarea value={data.notes} onChange={e => set("notes", e.target.value)}
+ placeholder="e.g. No cedar-choked land. Prefer limestone Hill Country terrain style={{ width: "100%", background: "white", border: "1px solid rgba(28,17,8, </Field>
+ {navBtns(5)}
+ </div>
+ )}
+ </div>
+ </div>
+ );
+}
+// ─── PROFILE DASHBOARD ────────────────────────────────────────────────
+function ProfileDashboard({ profile, onSearch, onNewReport }) {
+ const dbs = DEAL_BREAKERS.filter(d => profile.dealbreakers.includes(d.id));
+ const topPriorities = profile.priorities.slice(0, 5).map(id => PRIORITIES.find(p => p.id == const card = (title, children) => (
+ <div style={{ background: "white", border: "1px solid rgba(28,17,8,0.09)", borderRadius:  <div style={{ fontFamily: "monospace", fontSize: "0.62rem", letterSpacing: "0.2em", tex {children}
+ </div>
+ );
+ const row = (label, value) => (
+ <div style={{ display: "flex", justifyContent: "space-between", padding: "0.4rem 0", bord <span style={{ color: "rgba(28,17,8,0.5)" }}>{label}</span>
+ <span style={{ color: COLORS.earth, fontWeight: "600", textAlign: "right", maxWidth: "6 </div>
+ );
+ return (
+ <div style={{ paddingTop: "6rem", minHeight: "100vh", background: `linear-gradient(180deg <div style={{ maxWidth: "720px", margin: "0 auto", padding: "2rem 1.5rem 5rem" }}>
+ <div style={{ marginBottom: "2rem" }}>
+ <div style={{ fontFamily: "monospace", fontSize: "0.65rem", letterSpacing: "0.25em" <h1 style={{ fontFamily: "'Georgia', serif", fontSize: "2rem", fontWeight: "700", c <p style={{ fontSize: "0.88rem", color: "rgba(28,17,8,0.5)", marginTop: "0.25rem" }
+ </div>
+ <div style={{ display: "flex", gap: "1rem", marginBottom: "2rem", flexWrap: "wrap" }} <button onClick={onSearch} style={{ fontFamily: "monospace", fontSize: "0.75rem", l Search Properties
+ </button>
+ <button onClick={onNewReport} style={{ fontFamily: "monospace", fontSize: "0.75rem" + Submit a Property for Report
+ </button>
+ </div>
+ {card(" Your Search Parameters",
+ <>
+ {row("Acreage", `${profile.minAcres || "—"} – ${profile.maxAcres || "no max"} acr {row("Budget", profile.budget)}
+ {row("Target Counties", profile.counties)}
+ {row("Road Access", profile.road)}
+ {row("Ag Exemption", profile.agExempt)}
+ {row("Primary Purpose", profile.purposes.join(", "))}
+ </>
+ )}
+ {card(" Water Requirements",
+ <>
+ {row("Research Level", profile.waterLevel)}
+ {row("Min Well Yield", profile.gpm)}
+ {row("Willing to Drill", profile.drillWilling)}
+ {row("Surface Water", profile.surfaceWater)}
+ </>
+ )}
+ {card(" Your Top 5 Priorities",
+ <div>
+ {topPriorities.map((p, i) => (
+ <div key={p.id} style={{ display: "flex", alignItems: "center", gap: "0.75rem", <span style={{ fontFamily: "monospace", fontSize: "0.7rem", color: COLORS.san <span>{p.icon}</span>
+ <span style={{ fontSize: "0.87rem", color: COLORS.earth }}>{p.label}</span>
+ </div>
+ ))}
+ </div>
+ )}
+ {dbs.length > 0 && card(" Your Deal Breakers",
+ <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+ {dbs.map(d => (
+ <span key={d.id} style={{ fontFamily: "monospace", fontSize: "0.68rem", backgro
+ {d.icon} {d.title}
+ </span>
+ ))}
+ </div>
+ )}
+ </div>
+ </div>
+ );
+}
+// ─── PROPERTY SEARCH ─────────────────────────────────────────────────
+const SAMPLE_LISTINGS = [
+ { id: 1, name: "Hickory Creek Ranch", county: "San Saba", acres: 287, price: 895000, ppa: 3 { id: 2, name: "Llano River Bottom", county: "Llano", acres: 154, price: 693000, ppa: 4500, { id: 3, name: "Cedar Mesa Ranch", county: "Mason", acres: 412, price: 1030000, ppa: 2500,  { id: 4, name: "Pecan Branch Farm", county: "McCulloch", acres: 198, price: 594000, ppa: 30 { id: 5, name: "Wolf Mountain Ranch", county: "Kimble", acres: 520, price: 1560000, ppa: 30 { id: 6, name: "Richland Flat Ranch", county: "San Saba", acres: 163, price: 570500, ppa: 3];
+function PropertySearch({ profile, onViewReport }) {
+ const [address, setAddress] = useState("");
+ const [submitted, setSubmitted] = useState(false);
+ const [filterCounty, setFilterCounty] = useState("All");
+ const [maxPrice, setMaxPrice] = useState("");
+ const counties = ["All", ...new Set(SAMPLE_LISTINGS.map(l => l.county))];
+ const filtered = SAMPLE_LISTINGS.filter(l => {
+ if (filterCounty !== "All" && l.county !== filterCounty) return false;
+ if (maxPrice && l.price > parseInt(maxPrice.replace(/\D/g, ""))) return false;
+ return true;
+ });
+ const hasDealBreaker = (listing) => listing.flags.some(f => profile?.dealbreakers?.includes return (
+ <div style={{ paddingTop: "6rem", minHeight: "100vh", background: COLORS.paper }}>
+ <div style={{ maxWidth: "900px", margin: "0 auto", padding: "2rem 1.5rem 5rem" }}>
+ <div style={{ marginBottom: "2rem" }}>
+ <div style={{ fontFamily: "monospace", fontSize: "0.65rem", letterSpacing: "0.25em" <h1 style={{ fontFamily: "'Georgia', serif", fontSize: "2rem", color: COLORS.earth, <p style={{ fontSize: "0.88rem", color: "rgba(28,17,8,0.5)" }}>Browse listings or s </div>
+ {/* Submit address */}
+ <div style={{ background: COLORS.earth, borderRadius: "10px", padding: "1.75rem", mar
+ <div style={{ fontFamily: "monospace", fontSize: "0.65rem", letterSpacing: "0.2em", <p style={{ fontSize: "0.85rem", color: "rgba(240,230,208,0.6)", marginBottom: "1re {!submitted ? (
+ <div style={{ display: "flex", gap: "0.75rem" }}>
+ <input value={address} onChange={e => setAddress(e.target.value)}
+ placeholder="Paste property address or listing URL..."
+ style={{ flex: 1, background: "rgba(255,255,255,0.08)", border: "1px solid rg <button onClick={() => address && setSubmitted(true)} style={{ fontFamily: "mon Run Report →
+ </button>
+ </div>
+ ) : (
+ <div style={{ background: "rgba(107,122,92,0.2)", border: "1px solid rgba(107,122 ✓ Property submitted! Your report will be ready within 24 hours and will appear </div>
+ )}
+ </div>
+ {/* Filters */}
+ <div style={{ display: "flex", gap: "1rem", marginBottom: "1.5rem", flexWrap: "wrap", <div style={{ fontFamily: "monospace", fontSize: "0.68rem", letterSpacing: "0.1em", {counties.map(c => (
+ <Chip key={c} selected={filterCounty === c} onClick={() => setFilterCounty(c)}>{c ))}
+ <input value={maxPrice} onChange={e => setMaxPrice(e.target.value)} placeholder="Ma </div>
+ {profile?.dealbreakers?.length > 0 && (
+ <div style={{ fontFamily: "monospace", fontSize: "0.7rem", color: COLORS.rust, marg ⚠ Properties flagged in red below match one or more of your deal breakers
+ </div>
+ )}
+ {/* Listings */}
+ <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1.25rem" }}>
+ {filtered.map(listing => {
+ const flagged = hasDealBreaker(listing);
+ return (
+ <div key={listing.id} style={{
+ background: "white", borderRadius: "10px", overflow: "hidden",
+ border: `1px solid ${flagged ? "rgba(168,51,12,0.35)" : "rgba(28,17,8,0.08)"} boxShadow: flagged ? "0 2px 12px rgba(168,51,12,0.1)" : "0 2px 12px rgba(28,1 transition: "transform 0.2s, box-shadow 0.2s", cursor: "pointer",
+ }} onClick={() => onViewReport(listing)}>
+ <div style={{ background: flagged ? "rgba(168,51,12,0.06)" : `linear-gradient {listing.img}
+ {flagged && (
+ <div style={{ position: "absolute", top: "0.5rem", right: "0.5rem", backg )}
+ </div>
+ <div style={{ padding: "1.25rem" }}>
+ <div style={{ fontFamily: "monospace", fontSize: "0.62rem", letterSpacing:  <h3 style={{ fontFamily: "'Georgia', serif", fontSize: "1.05rem", fontWeigh <div style={{ display: "flex", justifyContent: "space-between", marginBotto <span style={{ fontFamily: "monospace", fontSize: "0.72rem", color: "rgba <span style={{ fontFamily: "'Georgia', serif", fontSize: "0.95rem", fontW </div>
+ <div style={{ fontSize: "0.75rem", color: "rgba(28,17,8,0.5)", marginBottom <div style={{ display: "flex", flexWrap: "wrap", gap: "0.35rem" }}>
+ {listing.features.slice(0, 3).map(f => (
+ <span key={f} style={{ fontFamily: "monospace", fontSize: "0.62rem", ba ))}
+ </div>
+ <button style={{ marginTop: "1rem", width: "100%", fontFamily: "monospace", {flagged ? "⚠ View Report (Deal Breaker Found)" : "View Full Report →"}
+ </button>
+ </div>
+ </div>
+ );
+ })}
+ </div>
+ </div>
+ </div>
+ );
+}
+// ─── REPORT VIEWER ────────────────────────────────────────────────────
+function ReportViewer({ listing, profile, onBack }) {
+ const dbs = DEAL_BREAKERS.filter(d => listing.flags.includes(d.id));
+ const topPriorities = (profile?.priorities || PRIORITIES.map(p => p.id)).slice(0, 5).map(id const scoreProperty = () => {
+ let score = 100;
+ if (listing.flags.length > 0) score -= listing.flags.length * 15;
+ return Math.max(score, 0);
+ };
+ const score = scoreProperty();
+ const scoreColor = score >= 80 ? COLORS.sage : score >= 60 ? COLORS.sand : COLORS.rust;
+ const section = (icon, title, children) => (
+ <div style={{ background: "white", border: "1px solid rgba(28,17,8,0.08)", borderRadius:  <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", marginBottom: "1.25
+ <span style={{ fontSize: "1.2rem" }}>{icon}</span>
+ <span style={{ fontFamily: "monospace", fontSize: "0.65rem", letterSpacing: "0.2em",  </div>
+ {children}
+ </div>
+ );
+ const dataRow = (label, value, flag) => (
+ <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", <span style={{ fontSize: "0.82rem", color: "rgba(28,17,8,0.5)", flexShrink: 0 }}>{label <span style={{ fontSize: "0.85rem", fontWeight: "600", color: flag ? COLORS.rust : COLO </div>
+ );
+ return (
+ <div style={{ paddingTop: "6rem", minHeight: "100vh", background: COLORS.paper }}>
+ <div style={{ maxWidth: "760px", margin: "0 auto", padding: "2rem 1.5rem 5rem" }}>
+ <button onClick={onBack} style={{ fontFamily: "monospace", fontSize: "0.68rem", lette {/* Header */}
+ <div style={{ background: COLORS.earth, borderRadius: "12px", padding: "2rem", margin <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse  <div style={{ position: "relative" }}>
+ <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex <div>
+ <div style={{ fontFamily: "monospace", fontSize: "0.62rem", letterSpacing: "0 <h1 style={{ fontFamily: "'Georgia', serif", fontSize: "1.8rem", fontWeight:  <div style={{ fontFamily: "monospace", fontSize: "0.75rem", color: "rgba(240, </div>
+ <div style={{ textAlign: "center" }}>
+ <div style={{ fontFamily: "'Georgia', serif", fontSize: "3rem", fontWeight: " <div style={{ fontFamily: "monospace", fontSize: "0.6rem", letterSpacing: "0. </div>
+ </div>
+ <p style={{ fontSize: "0.88rem", color: "rgba(240,230,208,0.65)", marginTop: "1re </div>
+ </div>
+ {/* Deal Breaker Alert */}
+ {dbs.length > 0 && (
+ <div style={{ background: "rgba(168,51,12,0.08)", border: `2px solid ${COLORS.rust} <div style={{ fontFamily: "monospace", fontSize: "0.65rem", letterSpacing: "0.15e {dbs.map(d => (
+ <div key={d.id} style={{ display: "flex", gap: "0.75rem", alignItems: "flex-sta <span style={{ fontSize: "1rem" }}>{d.icon}</span>
+ <div>
+ <div style={{ fontSize: "0.88rem", fontWeight: "700", color: COLORS.rust }}
+ <div style={{ fontSize: "0.76rem", color: "rgba(28,17,8,0.55)" }}>{d.desc}< </div>
+ </div>
+ ))}
+ </div>
+ )}
+ {/* Priority Scorecard */}
+ {section(" ", "Your Priority Scorecard",
+ <div>
+ <p style={{ fontSize: "0.8rem", color: "rgba(28,17,8,0.5)", marginBottom: "1rem", {topPriorities.map((p, i) => {
+ const isWater = p.id === "water";
+ const hasGoodWater = listing.water && listing.water.length > 5;
+ const met = isWater ? hasGoodWater : !listing.flags.includes(p.id);
+ return (
+ <div key={p.id} style={{ display: "flex", alignItems: "center", gap: "0.85rem <span style={{ fontFamily: "monospace", fontSize: "0.65rem", color: COLORS. <span>{p.icon}</span>
+ <span style={{ flex: 1, fontSize: "0.86rem", color: COLORS.earth }}>{p.labe <span style={{ fontFamily: "monospace", fontSize: "0.68rem", padding: "0.2r {met ? "✓ Looks Good" : "⚠ Review"}
+ </span>
+ </div>
+ );
+ })}
+ </div>
+ )}
+ {/* Water Report */}
+ {section(" ", "Water & Aquifer Intelligence",
+ <>
+ {dataRow("Water source on property", listing.water)}
+ {dataRow("Aquifer (estimated)", "Llano Uplift / Trinity Aquifer")}
+ {dataRow("Avg neighbor well depth", "185–320 ft (based on TWDB data)")}
+ {dataRow("Est. drilling cost", "$18,000–$35,000 if needed")}
+ {dataRow("Water quality", "Generally good — low mineral content in this county")}
+ {dataRow("Groundwater district", "Central Texas Groundwater Conservation District <div style={{ marginTop: "1rem", background: "rgba(107,122,92,0.07)", border: "1p <strong style={{ color: COLORS.sage }}>Source: Texas Water Development Board (T </div>
+ </>
+ )}
+ {/* Oil & Gas */}
+ {section(" ", "Oil & Gas Lease Check",
+ <>
+ {dataRow("Active drilling permits on property", "None found", false)}
+ {dataRow("Mineral ownership", listing.flags.includes("minerals-severed") ? "SEVER {dataRow("Active production leases", listing.flags.includes("minerals-severed") ? {dataRow("Pipeline easements", listing.flags.includes("pipeline") ? "FOUND — see  {dataRow("Nearest oilfield activity", listing.flags.includes("oilfield-traffic")  <div style={{ marginTop: "1rem", background: "rgba(107,122,92,0.07)", border: "1p <strong style={{ color: COLORS.sage }}>Source: Texas Railroad Commission</stron </div>
+ </>
+ )}
+ {/* Wind Turbines */}
+ {section(" ", "Wind Turbine Proximity",
+ <>
+ {dataRow("Wind turbines within 5 miles", listing.flags.includes("wind-turbines")  {dataRow("Wind turbines within 10 miles", listing.flags.includes("wind-turbines") {dataRow("ERCOT wind lease activity nearby", listing.flags.includes("wind-turbine <div style={{ marginTop: "1rem", background: "rgba(107,122,92,0.07)", border: "1p <strong style={{ color: COLORS.sage }}>Source: FAA Digital Obstacle File + ERCO </div>
+ </>
+ )}
+ {/* Neighbor Analysis */}
+ {section(" ", "Neighbor Land Analysis",
+ <>
+ {dataRow("Subdivided residential tracts adjacent", listing.flags.includes("subdiv {dataRow("High game fences on neighbor land", listing.flags.includes("highfence") {dataRow("Commercial feedlot / CAFO within 5 mi", listing.flags.includes("feedlot {dataRow("HOA or deed restrictions", listing.flags.includes("hoa") ? "Found — rev <div style={{ marginTop: "1rem", background: "rgba(107,122,92,0.07)", border: "1p <strong style={{ color: COLORS.sage }}>Source: County CAD parcel data + TCEQ pe </div>
+ </>
+ )}
+ {/* Flood + Access */}
+ {section(" ", "Flood Plain & Road Access",
+ <>
+ {dataRow("FEMA flood zone", "Zone X — minimal flood hazard")}
+ {dataRow("% of property in flood plain", "Est. 4% (creek margins only)")}
+ {dataRow("Road access type", listing.flags.includes("landlocked-risk") ? "Easemen {dataRow("Deeded access confirmed", listing.flags.includes("landlocked-risk") ? " <div style={{ marginTop: "1rem", background: "rgba(107,122,92,0.07)", border: "1p <strong style={{ color: COLORS.sage }}>Source: FEMA National Flood Hazard Layer </div>
+ </>
+ )}
+ {/* Disclaimer */}
+ <div style={{ fontFamily: "monospace", fontSize: "0.65rem", color: "rgba(28,17,8,0.35 DISCLAIMER: ClearAcres aggregates publicly available government data. This report d </div>
+ </div>
+ </div>
+ );
+}
+// ─── MAIN APP ─────────────────────────────────────────────────────────
+export default function App() {
+ const [screen, setScreen] = useState("landing");
+ const [profile, setProfile] = useState(null);
+ const [selectedListing, setSelectedListing] = useState(null);
+ const handleProfileComplete = (data) => {
+ setProfile(data);
+ setScreen("dashboard");
+ };
+ const handleViewReport = (listing) => {
+ setSelectedListing(listing);
+ setScreen("report");
+ };
+ return (
+ <div style={styles.app}>
+ {/* NAV */}
+ <nav style={styles.nav}>
+ <div style={styles.navLogo} onClick={() => setScreen("landing")}>
+ Clear<span style={{ color: COLORS.sand }}>Acres</span>
+ </div>
+ <div style={styles.navLinks}>
+ <button style={styles.navLink} onClick={() => setScreen("search")}>Search</button>
+ {profile && <button style={styles.navLink} onClick={() => setScreen("dashboard")}>M <button style={{ ...styles.navCta }} onClick={() => setScreen("questionnaire")}>
+ {profile ? "Update Profile" : "Start Free Profile"}
+ </button>
+ </div>
+ </nav>
+ {/* SCREENS */}
+ {screen === "landing" && (
+ <Landing
+ onStart={() => setScreen("questionnaire")}
+ onSearch={() => setScreen("search")}
+ />
+ )}
+ {screen === "questionnaire" && (
+ <Questionnaire onComplete={handleProfileComplete} />
+ )}
+ {screen === "dashboard" && profile && (
+ <ProfileDashboard
+ profile={profile}
+ onSearch={() => setScreen("search")}
+ onNewReport={() => setScreen("search")}
+ />
+ )}
+ {screen === "search" && (
+ <PropertySearch
+ profile={profile}
+ onViewReport={handleViewReport}
+ />
+ )}
+ {screen === "report" && selectedListing && (
+ <ReportViewer
+ listing={selectedListing}
+ profile={profile}
+ onBack={() => setScreen("search")}
+ />
+ )}
+ </div>
+ );
+}
